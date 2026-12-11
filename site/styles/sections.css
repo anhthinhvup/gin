@@ -91,7 +91,15 @@
   color: #7c8696; font-size: 11px;
 }
 .term-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 11px; line-height: 1.62; }
-.t-prompt { color: #e07a5f; font-weight: 600; }
+.t-prompt { color: #e07a5f; font-weight: 700; }
+.t-cmd {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: rgba(224, 122, 95, 0.18);
+  color: #f6a088;
+  font-weight: 700;
+}
 .t-ok { color: #34d399; }
 .t-dim { color: #8490a3; }
 .t-metric-row {

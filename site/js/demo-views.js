@@ -2,6 +2,12 @@ function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+function fmtRich(s) {
+  return esc(s)
+    .replace(/(^|\s)(\/[a-z][a-z0-9_-]*(?:\s+\d+(?:\.\d+)?)?)/gi, '$1<strong class="gin-tok-cmd">$2</strong>')
+    .replace(/(^|\s)(@[a-z0-9_-]+)/gi, '$1<strong class="gin-tok-at">$2</strong>');
+}
+
 export function fmtTok(n) {
   return n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1000 ? `${Math.round(n / 1000)}k` : String(n);
 }
@@ -165,7 +171,7 @@ export function renderStreamView(state) {
               <div><strong>@${esc(m.from)}</strong> <span class="muted">→ ${m.to.map((t) => `@${esc(t)}`).join(', ')}</span></div>
               <div class="gin-seq">#${m.seq} · ${esc(m.time)}</div>
             </div>
-            <div class="gin-msg-body">${m.done ? '<span class="gin-done-pill">[done]</span>' : ''}${esc(m.text)}</div>
+            <div class="gin-msg-body">${m.done ? '<span class="gin-done-pill">[done]</span>' : ''}${fmtRich(m.text)}</div>
           </article>
         `).join('')}
       </div>
@@ -279,7 +285,7 @@ export function renderDrawer(state) {
                <p style="margin:4px 0 0;font-size:12px;color:var(--fg-2)">${esc(a.brief)}</p>
              </div>
              <div class="gin-lane-head"><span>Dispatch History (${relMsgs.length})</span><span class="gin-lane-rule"></span></div>
-             <div class="gin-timeline">${relMsgs.map((m) => `<div class="gin-msg" style="--msg-dot:${a.color}"><div class="gin-msg-head"><strong>@${esc(m.from)}</strong><span class="gin-seq">#${m.seq} · ${esc(m.time)}</span></div><div class="gin-msg-body">${esc(m.text)}</div></div>`).join('')}</div>`
+             <div class="gin-timeline">${relMsgs.map((m) => `<div class="gin-msg" style="--msg-dot:${a.color}"><div class="gin-msg-head"><strong>@${esc(m.from)}</strong><span class="gin-seq">#${m.seq} · ${esc(m.time)}</span></div><div class="gin-msg-body">${fmtRich(m.text)}</div></div>`).join('')}</div>`
         }
       </div>
     </aside>

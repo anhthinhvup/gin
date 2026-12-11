@@ -8,8 +8,17 @@ import {
   renderStreamView
 } from './demo-views.js';
 
+const SLASH_CMDS = [
+  { cmd: '/pause', desc: 'Pause all active workers in flight' },
+  { cmd: '/resume', desc: 'Resume paused workers immediately' },
+  { cmd: '/cap 5', desc: 'Set live USD spend guardrail ($5.00)' },
+  { cmd: '/land', desc: 'Verify & land all ready share sandboxes' },
+  { cmd: '/reset', desc: 'Reset demo mission state' },
+];
+
 let state = createInitialMissionState();
 let toastTimer = null;
+let slashIdx = 0;
 
 const mount = document.getElementById('gin-demo-mount');
 const frame = document.getElementById('studio-frame');
@@ -83,12 +92,17 @@ function render() {
         <div class="gin-main">
           ${bodyHtml}
           <footer class="gin-cmdbar">
+            <div id="demo-slash-pop" class="gin-slash-pop" hidden></div>
             <div class="gin-mentions">
+              <button type="button" class="gin-mchip is-slash" data-act="run-slash" data-cmd="/pause">/pause</button>
+              <button type="button" class="gin-mchip is-slash" data-act="run-slash" data-cmd="/resume">/resume</button>
+              <button type="button" class="gin-mchip is-slash" data-act="run-slash" data-cmd="/cap 5">/cap 5</button>
+              <span class="gin-chip-sep" aria-hidden="true"></span>
               <button type="button" class="gin-mchip" data-act="mention" data-agent="all">@all</button>
               ${state.agents.map((a) => `<button type="button" class="gin-mchip" data-act="mention" data-agent="${a.name}">@${a.name}</button>`).join('')}
             </div>
             <form class="gin-cbox" id="demo-cmd-form">
-              <input id="demo-cmd-input" type="text" placeholder="Dispatch @agent, /pause, /cap 5, or broadcast..." autocomplete="off" />
+              <input id="demo-cmd-input" type="text" placeholder="Type / for commands (/pause, /cap 5) or @agent..." autocomplete="off" />
               <button type="submit" class="gin-send">Send →</button>
             </form>
           </footer>
@@ -155,12 +169,99 @@ mount.addEventListener('click', (e) => {
   } else if (act === 'toggle-cap') {
     state.budgetCapUsd = state.budgetCapUsd ? null : 5;
     showToast(state.budgetCapUsd ? 'Spend cap set to $5.00' : 'Spend cap cleared');
+  } else if (act === 'run-slash') {
+    executeCommand(btn.getAttribute('data-cmd') || '');
+    return;
   } else if (act === 'mention') {
     const inp = document.getElementById('demo-cmd-input');
     if (inp) { inp.value = `${inp.value ? `${inp.value.trim()} ` : ''}@${agentName} `; inp.focus(); }
     return;
   }
   render();
+});
+
+function executeCommand(raw) {
+  const txt = String(raw || '').trim();
+  if (!txt) return;
+  if (/^\/pause\b/i.test(txt)) {
+    state.pausedAll = true;
+    for (const a of state.agents) if (a.role !== 'coordinator' && a.state === 'working') a.state = 'paused';
+    appendMessage('coordinator', ['all'], '/pause — paused active workers in flight.');
+    showToast('Executed /pause');
+  } else if (/^\/resume\b/i.test(txt)) {
+    state.pausedAll = false;
+    for (const a of state.agents) if (a.role !== 'coordinator' && a.state === 'paused') a.state = 'working';
+    appendMessage('coordinator', ['all'], '/resume — resumed worker execution.');
+    showToast('Executed /resume');
+  } else if (/^\/cap\s+(\d+(?:\.\d+)?)/i.test(txt)) {
+    state.budgetCapUsd = Number(txt.match(/(\d+(?:\.\d+)?)/)[1]);
+    appendMessage('coordinator', ['all'], `/cap ${state.budgetCapUsd} — spend guardrail active.`);
+    showToast(`Spend cap updated to $${state.budgetCapUsd}`);
+  } else if (/^\/land\b/i.test(txt)) {
+    let n = 0;
+    for (const a of state.agents) {
+      if (a.role !== 'coordinator' && a.workspace === 'share' && !a.landed && a.diff.files > 0) {
+        a.landed = true; a.state = 'done'; n += 1;
+      }
+    }
+    appendMessage('coordinator', ['all'], `/land — verified & landed ${n} ready workspace(s).`, true);
+    showToast(n ? `Landed ${n} workspace(s)` : 'No unlanded workspaces');
+  } else if (/^\/reset\b/i.test(txt)) {
+    state = createInitialMissionState();
+    showToast('Mission state reset');
+  } else {
+    const m = txt.match(/@([a-z0-9_-]+)/i);
+    appendMessage('coordinator', [m ? m[1] : 'all'], txt);
+    showToast('Dispatched to Swarm Stream');
+  }
+  render();
+}
+
+function syncSlashPopup(val) {
+  const pop = document.getElementById('demo-slash-pop');
+  const box = document.getElementById('demo-cmd-form');
+  if (!pop || !box) return;
+  const trimmed = String(val || '').trimStart();
+  const isSlash = trimmed.startsWith('/');
+  box.classList.toggle('is-slash-mode', isSlash);
+  if (!isSlash) { pop.hidden = true; return; }
+  const q = trimmed.toLowerCase();
+  const hits = SLASH_CMDS.filter((c) => c.cmd.toLowerCase().startsWith(q));
+  if (!hits.length) { pop.hidden = true; return; }
+  slashIdx = Math.min(slashIdx, hits.length - 1);
+  pop.innerHTML = hits
+    .map((c, i) => `<button type="button" class="gin-slash-item${i === slashIdx ? ' is-active' : ''}" data-act="run-slash" data-cmd="${c.cmd}"><span class="gin-slash-name">${c.cmd}</span><span>${c.desc}</span></button>`)
+    .join('');
+  pop.hidden = false;
+}
+
+mount.addEventListener('input', (e) => {
+  if (e.target.id === 'demo-cmd-input') {
+    slashIdx = 0;
+    syncSlashPopup(e.target.value);
+  }
+});
+
+mount.addEventListener('keydown', (e) => {
+  if (e.target.id !== 'demo-cmd-input') return;
+  const pop = document.getElementById('demo-slash-pop');
+  if (!pop || pop.hidden) return;
+  const items = [...pop.querySelectorAll('.gin-slash-item')];
+  if (!items.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    slashIdx = (slashIdx + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length;
+    syncSlashPopup(e.target.value);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    executeCommand(items[slashIdx].getAttribute('data-cmd') || e.target.value);
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    e.target.value = items[slashIdx].getAttribute('data-cmd') + ' ';
+    syncSlashPopup(e.target.value);
+  } else if (e.key === 'Escape') {
+    pop.hidden = true;
+  }
 });
 
 mount.addEventListener('submit', (e) => {
@@ -181,25 +282,7 @@ mount.addEventListener('submit', (e) => {
   }
   if (e.target.id === 'demo-cmd-form') {
     const inp = document.getElementById('demo-cmd-input');
-    const raw = inp?.value.trim() || '';
-    if (!raw) return;
-    if (/^\/pause\b/i.test(raw)) {
-      state.pausedAll = true;
-      for (const a of state.agents) if (a.role !== 'coordinator' && a.state === 'working') a.state = 'paused';
-      showToast('Executed /pause');
-    } else if (/^\/resume\b/i.test(raw)) {
-      state.pausedAll = false;
-      for (const a of state.agents) if (a.role !== 'coordinator' && a.state === 'paused') a.state = 'working';
-      showToast('Executed /resume');
-    } else if (/^\/cap\s+(\d+(?:\.\d+)?)/i.test(raw)) {
-      state.budgetCapUsd = Number(raw.match(/(\d+(?:\.\d+)?)/)[1]);
-      showToast(`Spend cap updated to $${state.budgetCapUsd}`);
-    } else {
-      const m = raw.match(/@([a-z0-9_-]+)/i);
-      appendMessage('coordinator', [m ? m[1] : 'all'], raw);
-      showToast('Dispatched to Swarm Stream');
-    }
-    render();
+    executeCommand(inp?.value || '');
   }
 });
 
