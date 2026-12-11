@@ -214,7 +214,7 @@ document.querySelectorAll('[data-set-accent]').forEach((btn) => {
 themeBtn.addEventListener('click', () => {
   const next = frame.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
   frame.setAttribute('data-mode', next);
-  themeBtn.textContent = next === 'dark' ? 'Studio Light' : 'Studio Dark';
+  window.dispatchEvent(new Event('gin:studio-ctrl-changed'));
 });
 
 window.addEventListener('gin:demo-jump', (e) => {
@@ -231,7 +231,7 @@ window.addEventListener('gin:demo-jump', (e) => {
 layoutBtn.addEventListener('click', () => {
   const next = frame.getAttribute('data-layout') === 'full' ? 'sidecar' : 'full';
   frame.setAttribute('data-layout', next);
-  layoutBtn.textContent = next === 'full' ? 'Sidecar View' : 'Full Studio';
+  window.dispatchEvent(new Event('gin:studio-ctrl-changed'));
 });
 
 resetBtn.addEventListener('click', () => {
