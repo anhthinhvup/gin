@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a capability, workflow, or UX improvement for GIN
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What workflow or problem are you solving?
+      description: Describe the real-world engineering task you want GIN to handle better.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this feel or behave inside GIN?
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Impact on your daily workflow
+      options:
+        - Nice to have
+        - High impact
+        - Blocker for adoption
