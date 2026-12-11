@@ -1,156 +1,376 @@
 <!doctype html>
-<html lang="en" data-mode="dark" data-accent="clay">
+<html lang="en" data-page-theme="paper" data-accent="clay">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GIN — Autonomous Coding Agent & Multi-Agent Swarm Studio</title>
-  <meta name="description" content="Quiet Luxury Graphite workspace for orchestrating parallel AI coding agents in isolated sandboxes with live progress, mid-turn steering, and verify-to-land." />
+  <title>GIN — Autonomous PC Coding Agent &amp; Multi-Agent Swarm Studio</title>
+  <meta name="description" content="An autonomous desktop coding studio where parallel AI engineers research, build, polish, and verify inside isolated sandboxes — crafted in Quiet Luxury Graphite." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://anhthinhvup.github.io/gin/" />
   <meta property="og:title" content="GIN — Autonomous Coding Agent & Multi-Agent Swarm Studio" />
-  <meta property="og:description" content="Try the interactive GIN Swarm Studio right in your browser — parallel specialist workers, isolated sandboxes, live Relay topology, and Quiet Luxury Graphite design." />
+  <meta property="og:description" content="Command parallel AI engineers inside isolated sandboxes. Try the live interactive GIN Swarm Studio right in your browser." />
   <meta property="og:image" content="https://anhthinhvup.github.io/gin/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="GIN — Autonomous Coding Agent & Multi-Agent Swarm Studio" />
-  <meta name="twitter:description" content="Quiet Luxury Graphite workspace for orchestrating parallel AI engineers on your machine." />
+  <meta name="twitter:description" content="Command parallel AI engineers inside isolated sandboxes with Quiet Luxury Graphite precision." />
   <meta name="twitter:image" content="https://anhthinhvup.github.io/gin/og-banner.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e07a5f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.6 20 7.25v9.5L12 21.4 4 16.75v-9.5L12 2.6Z'/%3E%3Cpath d='M12 2.6v7.1M13.8 13.1 20 16.75M10.2 13.1 4 16.75'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23e07a5f' stroke='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d46548' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.6 20 7.25v9.5L12 21.4 4 16.75v-9.5L12 2.6Z'/%3E%3Cpath d='M12 2.6v7.1M13.8 13.1 20 16.75M10.2 13.1 4 16.75'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23d46548' stroke='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/landing.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/footer-workflows.css" />
   <link rel="stylesheet" href="styles/studio.css" />
 </head>
 <body>
-  <header class="site-nav">
-    <div class="site-wrap nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-hex" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.6 20 7.25v9.5L12 21.4 4 16.75v-9.5L12 2.6Z"/>
-            <path d="M12 2.6v7.1M13.8 13.1 20 16.75M10.2 13.1 4 16.75"/>
-            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
-          </svg>
-        </span>
-        <span class="brand-name">GIN</span>
-        <span class="brand-pill">v0.9 Preview</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#playground">Live Demo</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="https://github.com/anhthinhvup/gin/tree/main/docs" target="_blank" rel="noreferrer">Docs</a>
-        <a href="https://github.com/anhthinhvup/gin" target="_blank" rel="noreferrer" class="nav-gh-btn">GitHub ↗</a>
-      </nav>
+  <header class="site-header">
+    <div class="site-nav">
+      <div class="site-wrap nav-inner">
+        <div class="nav-left">
+          <a class="brand" href="#top">
+            <span class="brand-hex" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20 7.25v9.5L12 21.4 4 16.75v-9.5L12 2.6Z"/><path d="M12 2.6v7.1M13.8 13.1 20 16.75M10.2 13.1 4 16.75"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-name">GIN</span>
+          </a>
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#playground" data-i18n="navStudio">Swarm Studio</a>
+            <a href="#surfaces" data-i18n="navSurfaces">Surfaces</a>
+            <a href="#workflows" data-i18n="navWorkflows">Workflows</a>
+            <a href="https://github.com/anhthinhvup/gin/tree/main/docs" target="_blank" rel="noreferrer" data-i18n="navDocs">Docs</a>
+          </nav>
+        </div>
+        <div class="nav-right">
+          <button type="button" id="page-theme-btn" class="nav-util-btn" title="Switch Editorial Paper / Dark Graphite">Graphite</button>
+          <button type="button" id="lang-toggle-btn" class="nav-util-btn" title="Switch English / Tiếng Việt">VI</button>
+          <a href="https://github.com/anhthinhvup/gin" target="_blank" rel="noreferrer" class="pill-btn is-solid is-sm">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+    <div id="announce-bar" class="announce-bar">
+      <div class="site-wrap announce-inner">
+        <span class="announce-tag">v0.9</span>
+        <span data-i18n="annText">Quiet Luxury Graphite &amp; Multi-Agent Swarm Studio preview is live.</span>
+        <a href="https://github.com/anhthinhvup/gin/releases/tag/v0.9.0-preview" target="_blank" rel="noreferrer" class="announce-link" data-i18n="annLink">Release notes →</a>
+        <button type="button" id="announce-close" class="announce-close" aria-label="Dismiss announcement">×</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
+      <canvas id="hero-hex-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="site-wrap hero-inner">
-        <div class="hero-kicker">
-          <span class="kicker-dot" aria-hidden="true"></span>
-          <span>Quiet Luxury Graphite · Native Rust Core · Multi-Agent Swarm</span>
+        <div class="hero-lockup">
+          <span class="live-pulse" aria-hidden="true"></span>
+          <span data-i18n="heroLockup">GIN v0.9 Preview · Native Rust Core · Parallel Swarm Studio</span>
         </div>
-        <h1>Orchestrate parallel AI engineers.<br /><span class="accent-text">Stay effortlessly in command.</span></h1>
-        <p class="hero-sub">
-          <strong>GIN</strong> is an autonomous PC coding agent &amp; Multi-Agent Swarm Studio. Dispatch specialist workers into isolated workspaces, monitor real-time telemetry, steer mid-turn, and verify before landing every diff.
+        <h1>
+          <span data-i18n="heroTitleA">Command parallel agents.</span><br />
+          <span class="hero-em" data-i18n="heroTitleB">Ship at studio precision.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          An autonomous desktop coding studio where specialist AI engineers research, build, polish, and verify inside isolated workspaces — while you stay effortlessly in control.
         </p>
         <div class="hero-actions">
-          <a href="#playground" class="btn-primary">Try Interactive Demo</a>
-          <a href="https://github.com/anhthinhvup/gin" target="_blank" rel="noreferrer" class="btn-ghost">Star on GitHub ↗</a>
-          <a href="https://github.com/anhthinhvup/gin/blob/main/docs/README.vi.md" target="_blank" rel="noreferrer" class="btn-ghost">Tiếng Việt</a>
+          <a href="#playground" class="pill-btn is-solid" data-i18n="heroCtaA">Explore Live Studio ↓</a>
+          <a href="https://github.com/anhthinhvup/gin" target="_blank" rel="noreferrer" class="pill-btn is-soft" data-i18n="heroCtaB">Star on GitHub ↗</a>
+        </div>
+        <div class="hero-meta-strip">
+          <span>Windows · macOS · Linux</span>
+          <span>BYOK &amp; Local Ollama</span>
+          <span>Zero Vendor Lock-In</span>
         </div>
       </div>
     </section>
 
-    <section id="playground" class="playground-section">
+    <section id="playground" class="stage-section">
       <div class="site-wrap">
-        <div class="playground-bar">
-          <div class="pg-bar-left">
-            <span class="pg-live-tag"><span class="kicker-dot"></span>Interactive Browser Sandbox</span>
-            <span class="pg-hint">Click <strong>Inspect</strong>, <strong>Steer</strong>, <strong>Land</strong>, <strong>Pause</strong>, or switch tabs &amp; themes live.</span>
-          </div>
-          <div class="pg-controls">
-            <div class="accent-dots" role="group" aria-label="Accent color">
-              <button type="button" class="acc-dot is-active" data-set-accent="clay" style="--swatch:#e07a5f" title="Clay"></button>
-              <button type="button" class="acc-dot" data-set-accent="teal" style="--swatch:#2dd4bf" title="Teal"></button>
-              <button type="button" class="acc-dot" data-set-accent="emerald" style="--swatch:#10b981" title="Emerald"></button>
-              <button type="button" class="acc-dot" data-set-accent="amber" style="--swatch:#f59e0b" title="Amber"></button>
-              <button type="button" class="acc-dot" data-set-accent="ocean" style="--swatch:#3b82f6" title="Ocean"></button>
-              <button type="button" class="acc-dot" data-set-accent="violet" style="--swatch:#8b5cf6" title="Violet"></button>
+        <div class="obsidian-stage">
+          <div class="stage-toolbar">
+            <div class="stage-bar-left">
+              <span class="stage-pill"><span class="live-pulse"></span>Live Interactive Sandbox</span>
+              <span>Click <strong>Inspect</strong>, <strong>Steer</strong>, <strong>Land</strong>, <strong>Pause</strong>, or switch tabs &amp; accents.</span>
             </div>
-            <button type="button" id="demo-theme-btn" class="pg-ctrl-btn" title="Toggle Dark Graphite / Light Paper">Light Mode</button>
-            <button type="button" id="demo-layout-btn" class="pg-ctrl-btn" title="Toggle Full Studio / Sidecar Width">Sidecar View</button>
-            <button type="button" id="demo-reset-btn" class="pg-ctrl-btn" title="Reset demo mission state">Reset</button>
+            <div class="stage-controls">
+              <div class="accent-dots" role="group" aria-label="Studio accent color">
+                <button type="button" class="acc-dot is-active" data-set-accent="clay" style="--swatch:#e07a5f" title="Clay"></button>
+                <button type="button" class="acc-dot" data-set-accent="teal" style="--swatch:#2dd4bf" title="Teal"></button>
+                <button type="button" class="acc-dot" data-set-accent="emerald" style="--swatch:#10b981" title="Emerald"></button>
+                <button type="button" class="acc-dot" data-set-accent="amber" style="--swatch:#f59e0b" title="Amber"></button>
+                <button type="button" class="acc-dot" data-set-accent="ocean" style="--swatch:#3b82f6" title="Ocean"></button>
+                <button type="button" class="acc-dot" data-set-accent="violet" style="--swatch:#8b5cf6" title="Violet"></button>
+              </div>
+              <button type="button" id="demo-theme-btn" class="pg-ctrl-btn">Studio Light</button>
+              <button type="button" id="demo-layout-btn" class="pg-ctrl-btn">Sidecar View</button>
+              <button type="button" id="demo-reset-btn" class="pg-ctrl-btn">Reset</button>
+            </div>
           </div>
-        </div>
-
-        <div id="studio-frame" class="studio-window" data-layout="full">
-          <div class="window-chrome">
-            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="win-title">GIN Desktop Studio — ~/workspace/gomoku-ai</div>
-            <div class="win-meta">Context: 29.8k / 1.0M (3%) · 75% cache</div>
+          <div id="studio-frame" class="studio-window" data-layout="full" data-mode="dark">
+            <div class="window-chrome">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="win-title">GIN Desktop Studio — ~/workspace/gomoku-ai</div>
+              <div class="win-meta">Context: 29.8k / 1.0M (3%) · 78% KV-cache</div>
+            </div>
+            <div id="gin-demo-mount" class="studio-mount"></div>
           </div>
-          <div id="gin-demo-mount" class="studio-mount"></div>
         </div>
       </div>
     </section>
 
-    <section id="capabilities" class="features-section">
+    <section class="manifesto-sec hairline-sec">
       <div class="site-wrap">
-        <div class="sec-head">
-          <h2>Crafted for clarity at scale.</h2>
-          <p>Zero visual noise, zero vendor lock-in, and real architectural safety for parallel code generation.</p>
+        <div class="cap-ribbon" aria-label="Core architectural pillars">
+          <span class="cap-chip"><b>01</b> Parallel Crew Lanes</span>
+          <span class="cap-chip"><b>02</b> Isolated Share / Branch</span>
+          <span class="cap-chip"><b>03</b> Mid-Turn Steering</span>
+          <span class="cap-chip"><b>04</b> Verify-to-Land</span>
+          <span class="cap-chip"><b>05</b> Hex Relay Topology</span>
+          <span class="cap-chip"><b>06</b> KV-Cache Prefix Lock</span>
         </div>
-        <div class="bento-grid">
-          <article class="bento-card">
-            <span class="bento-num">01</span>
-            <h3>5 Unified Studio Surfaces</h3>
-            <p>Move seamlessly between <strong>Crew</strong> stage lanes, <strong>Stream</strong> chronological spine, <strong>Brief</strong> mission synthesis, <strong>Relay</strong> Hex Mesh &amp; Signal Flow topology, and raw JSON <strong>Ledger</strong>.</p>
+        <p id="manifesto-text" class="manifesto-statement">
+          Single-threaded coding hits a ceiling. GIN gives you a calm mission studio where specialist agents work in parallel sandboxes, stream live telemetry, take mid-turn steering, and wait for your verification before landing a single line.
+        </p>
+      </div>
+    </section>
+
+    <section id="surfaces" class="suite-sec hairline-sec">
+      <div class="site-wrap suite-stack">
+        <article class="suite-row">
+          <div class="suite-copy">
+            <span class="suite-eyebrow">01 · Swarm Studio</span>
+            <h2>See every worker at a single calm glance.</h2>
+            <p>Stop scrolling through messy logs. GIN organizes parallel agents into clear operational lanes with a segmented progress cockpit, inline diff metrics, and a side-by-side Agent Dossier.</p>
+            <ul class="suite-bullets">
+              <li>Automatic stage lanes: Attention Required, In Flight, Delivered, and Standby</li>
+              <li>Contextual <code>Land (N)</code> highlight whenever an isolated worker finishes clean</li>
+              <li>60fps in-place DOM patching with zero scroll jitter under heavy streams</li>
+            </ul>
+            <div class="suite-actions">
+              <button type="button" class="pill-btn is-solid is-sm" data-jump-tab="crew" data-jump-toast="Opened Crew Stage Lanes">Open Crew in Demo ↑</button>
+              <a href="https://github.com/anhthinhvup/gin/blob/main/docs/swarm-studio.md" target="_blank" rel="noreferrer" class="pill-btn is-soft is-sm">Read Studio Guide</a>
+            </div>
+          </div>
+          <div class="suite-visual">
+            <div class="visual-frame is-obsidian">
+              <img src="media/gin-swarm-full-dark.png" alt="GIN Swarm Studio Full Workspace in Quiet Luxury Graphite" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <article class="suite-row is-flipped">
+          <div class="suite-copy">
+            <span class="suite-eyebrow">02 · Relay Topology</span>
+            <h2>Visualize how your agent crew communicates.</h2>
+            <p>Inspect real-time dispatch graphs in <strong>Hex Mesh</strong> or <strong>Signal Flow</strong> views. Replay handoffs step-by-step, trace broadcasts, and click any node to inspect or steer directly.</p>
+            <ul class="suite-bullets">
+              <li>Live Hex Mesh topology with coordinator-to-specialist signal trails</li>
+              <li>Scrubbable timeline replay (<code>1x</code>, <code>2x</code>, <code>4x</code>) across every board dispatch</li>
+              <li>Clean Light Paper &amp; Quiet Graphite rendering with 6 accent themes</li>
+            </ul>
+            <div class="suite-actions">
+              <button type="button" class="pill-btn is-solid is-sm" data-jump-tab="relay" data-jump-relay="hex" data-jump-toast="Switched Live Demo to Relay Hex Mesh">Try Relay Mesh ↑</button>
+            </div>
+          </div>
+          <div class="suite-visual">
+            <div class="visual-frame is-obsidian is-relay">
+              <img src="media/gin-swarm-relay-dark.png" alt="GIN Relay Topology Hex Mesh and Signal Flow Inspector" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <article class="suite-row">
+          <div class="suite-copy">
+            <span class="suite-eyebrow">03 · Desktop Workbench</span>
+            <h2>Deep chat and live mission sidecar in one frame.</h2>
+            <p>Stay focused in your primary conversation while the Quiet Luxury Sidecar tracks live tool calls, terminal runs, file diffs, and browser previews without crowding your screen.</p>
+            <ul class="suite-bullets">
+              <li>Responsive 360px–520px sidecar that adapts cleanly without clipped controls</li>
+              <li>Integrated unified/split Diff viewer, Terminal, Browser preview, and Skills</li>
+              <li>One-click switch between Sidecar Console and Full Mission Workspace</li>
+            </ul>
+            <div class="suite-actions">
+              <a href="https://github.com/anhthinhvup/gin/blob/main/docs/keyboard-and-commands.md" target="_blank" rel="noreferrer" class="pill-btn is-soft is-sm">Commands &amp; Shortcuts →</a>
+            </div>
+          </div>
+          <div class="suite-visual">
+            <div class="visual-frame is-warm">
+              <img src="media/gin-swarm-sidecar-dark.png" alt="GIN Desktop Workbench with Chat and Quiet Luxury Sidecar" loading="lazy" />
+            </div>
+          </div>
+        </article>
+
+        <article class="suite-row is-flipped">
+          <div class="suite-copy">
+            <span class="suite-eyebrow">04 · Native Core &amp; BYOK</span>
+            <h2>Every model. Maximum cache. Unbreakable sessions.</h2>
+            <p>Backed by a native Rust core for fast local workspace isolation and a unified streaming layer supporting OpenRouter, Anthropic, OpenAI <code>/v1/responses</code>, Gemini, Ollama, and Remote Bridges.</p>
+            <ul class="suite-bullets">
+              <li>Prefix-invariant serialization holds 70–95%+ KV-cache hit rates across long runs</li>
+              <li>Automatic zero-copy interrupted tool-call repair prevents HTTP 400 deadlocks</li>
+              <li>Reasoning effort up to <code>max</code> with accurate <code>Free</code> cost tracking</li>
+            </ul>
+            <div class="suite-actions">
+              <a href="https://github.com/anhthinhvup/gin/blob/main/docs/providers-and-models.md" target="_blank" rel="noreferrer" class="pill-btn is-soft is-sm">Supported Providers →</a>
+            </div>
+          </div>
+          <div class="suite-visual">
+            <div class="visual-frame is-obsidian">
+              <div class="term-card" aria-label="GIN native engine command preview">
+                <div class="term-top"><span>gin-core · native sandbox runtime</span><span>rust · kv-prefix-locked</span></div>
+                <div class="term-body">
+                  <div><span class="t-prompt">&gt;</span> /swarm build 24x24 Gomoku engine + studio UI + tournament QA</div>
+                  <div class="t-dim">  spawning 4 specialists · workspace=share (baseline snapshot sealed)</div>
+                  <div><span class="t-ok">✓</span> <strong>@researcher</strong> completed RESEARCH.md <span class="t-dim">(+270/-0 · landed)</span></div>
+                  <div><span class="t-ok">✓</span> <strong>@engine</strong> ready to land <span class="t-dim">(+698/-11 · 5 files · tests pass)</span></div>
+                  <div><span class="t-prompt">●</span> <strong>@ui</strong> polishing DPR canvas &amp; Quiet Graphite themes <span class="t-dim">(step 9/16)</span></div>
+                  <div><span class="t-prompt">●</span> <strong>@verifier</strong> running 100-game Elo benchmark <span class="t-dim">(step 14/20)</span></div>
+                  <div><span class="t-prompt">&gt;</span> /cap 5 · reasoning_effort=max · orphan_tool_recovery=active</div>
+                  <div class="t-metric-row">
+                    <span class="t-pill is-green">78% KV-Cache Hit</span>
+                    <span class="t-pill is-accent">Spend: Free</span>
+                    <span class="t-pill">OpenRouter · Anthropic · OpenAI · Ollama</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflows" class="workflow-sec hairline-sec">
+      <div class="site-wrap">
+        <div class="asym-head">
+          <h2 data-i18n="wfTitle">Built for real engineering workflows.</h2>
+          <p data-i18n="wfSub">Move from prompt-by-prompt micromanagement to calm multi-agent orchestration across research, core code, UI craft, and independent QA.</p>
+        </div>
+        <div id="wf-track" class="wf-track">
+          <article class="wf-card">
+            <div class="wf-viz">
+              <div class="wf-step"><span class="wf-agent">@researcher</span><span class="wf-status">LANDED · 1f</span></div>
+              <div class="wf-step"><span class="wf-agent">@engine</span><span class="wf-status">READY · +698/-11</span></div>
+              <div class="wf-step"><span class="wf-agent">@ui</span><span class="wf-status">LIVE · step 9/16</span></div>
+            </div>
+            <div>
+              <h3>Parallel Full-Stack Sprints</h3>
+              <p>Split architecture research, backend algorithms, and frontend craft across isolated <code>share</code> sandboxes so edits never collide.</p>
+            </div>
+            <button type="button" class="wf-link" data-jump-tab="crew" data-jump-toast="Viewing Crew parallel sprint">Inspect Crew Sprint ↑</button>
           </article>
-          <article class="bento-card">
-            <span class="bento-num">02</span>
-            <h3>Isolated Workspaces &amp; Land</h3>
-            <p>Author agents edit inside isolated <code>share</code> or <code>branch</code> workspaces. Inspect exact line diffs, run independent verifier checks, and merge cleanly with one click.</p>
+          <article class="wf-card">
+            <div class="wf-viz">
+              <div class="wf-step"><span class="wf-agent">#17 @engine → @coordinator</span><span class="wf-status">DONE</span></div>
+              <div class="wf-step"><span class="wf-agent">#18 @coordinator → @ui</span><span class="wf-status">STEERED</span></div>
+              <div class="wf-step"><span class="wf-agent">#19 @verifier → @all</span><span class="wf-status">BENCHMARK</span></div>
+            </div>
+            <div>
+              <h3>Auditable Stream &amp; Mid-Turn Steering</h3>
+              <p>Follow every handoff along one chronological spine, inject targeted mid-turn instructions without wiping context, and keep an immutable JSON ledger.</p>
+            </div>
+            <button type="button" class="wf-link" data-jump-tab="stream" data-jump-toast="Viewing Stream chronological timeline">Open Live Stream ↑</button>
           </article>
-          <article class="bento-card">
-            <span class="bento-num">03</span>
-            <h3>Mid-Turn Steer &amp; Spend Caps</h3>
-            <p>Redirect any running worker without destroying its context window, pause/resume individually or globally, and protect your budget with live <code>/cap</code> guardrails.</p>
+          <article class="wf-card">
+            <div class="wf-viz">
+              <div class="wf-step"><span class="wf-agent">Hex Mesh Topology</span><span class="wf-status">5 NODES</span></div>
+              <div class="wf-step"><span class="wf-agent">Signal Flow Scrubber</span><span class="wf-status">1x · 2x · 4x</span></div>
+              <div class="wf-step"><span class="wf-agent">Spend Guardrail</span><span class="wf-status">/cap $5.00</span></div>
+            </div>
+            <div>
+              <h3>Topology Replay &amp; Budget Safety</h3>
+              <p>Inspect multi-agent handoff loops visually in Hex Mesh or Signal Flow, pause stalled workers in one click, and enforce hard spend caps automatically.</p>
+            </div>
+            <button type="button" class="wf-link" data-jump-tab="relay" data-jump-relay="flow" data-jump-toast="Viewing Relay Signal Flow">Open Signal Flow ↑</button>
           </article>
-          <article class="bento-card">
-            <span class="bento-num">04</span>
-            <h3>BYOK Multi-Provider Engine</h3>
-            <p>Hot-swap OpenRouter, Anthropic Messages, OpenAI &amp; <code>/v1/responses</code>, Gemini, DeepSeek, Ollama/LM Studio local models, or Remote Agent Bridges (SSE / WS / ACP).</p>
+        </div>
+        <div class="carousel-nav">
+          <button type="button" id="wf-prev" class="car-btn" aria-label="Previous workflow">‹</button>
+          <button type="button" id="wf-next" class="car-btn" aria-label="Next workflow">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracks-sec hairline-sec">
+      <div class="site-wrap">
+        <div class="tracks-grid">
+          <article class="track-card">
+            <span class="track-tag" data-i18n="trackSoloTag">For Solo Builders</span>
+            <h3 data-i18n="trackSoloTitle">Full power. Zero lock-in.</h3>
+            <p data-i18n="trackSoloDesc">Bring your own OpenRouter, Anthropic, OpenAI, or Gemini keys — or run 100% locally with Ollama &amp; free-tier models.</p>
+            <a href="https://github.com/anhthinhvup/gin/blob/main/docs/providers-and-models.md" target="_blank" rel="noreferrer" class="pill-btn is-solid">Explore Providers</a>
           </article>
-          <article class="bento-card">
-            <span class="bento-num">05</span>
-            <h3>KV-Cache &amp; Session Resilience</h3>
-            <p>Prefix-invariant tool and message serialization keeps KV-cache hits high while automatic interrupted tool-call repair keeps long sessions unbreakable.</p>
+          <article class="track-card is-tinted">
+            <span class="track-tag" data-i18n="trackTeamTag">For Power Engineers</span>
+            <h3 data-i18n="trackTeamTitle">Parallel scale. Strict control.</h3>
+            <p data-i18n="trackTeamDesc">Dispatch isolated share/branch workers, cap live USD spend, inspect unified diffs, and connect external Remote Agent Bridges.</p>
+            <a href="https://github.com/anhthinhvup/gin/issues/new?template=feature_request.yml" target="_blank" rel="noreferrer" class="pill-btn is-soft">Request Early Access</a>
           </article>
-          <article class="bento-card">
-            <span class="bento-num">06</span>
-            <h3>Quiet Luxury Graphite Craft</h3>
-            <p>Subtle surface elevation, specular hairline highlights, Sans-first hierarchy, and 60fps in-place DOM patching across Dark Graphite and Light Paper themes.</p>
-          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-sec">
+      <div class="site-wrap">
+        <div class="closing-banner">
+          <canvas id="closing-hex-canvas" class="closing-canvas" aria-hidden="true"></canvas>
+          <div class="closing-inner">
+            <h2 data-i18n="closingTitle">Orchestrate your next build with calm precision.</h2>
+            <p data-i18n="closingSub">Explore the interactive browser sandbox above, browse full documentation on GitHub, or request Early Access for upcoming desktop installers.</p>
+            <div class="closing-actions">
+              <a href="#playground" class="pill-btn is-inv-solid">Launch Live Sandbox ↑</a>
+              <a href="https://github.com/anhthinhvup/gin" target="_blank" rel="noreferrer" class="pill-btn is-inv-ghost">GitHub Repository ↗</a>
+              <a href="https://github.com/anhthinhvup/gin/blob/main/docs/README.vi.md" target="_blank" rel="noreferrer" class="pill-btn is-inv-ghost">Tài liệu Tiếng Việt</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="site-wrap footer-inner">
-      <div>
-        <strong>GIN</strong> — Autonomous PC Coding Agent &amp; Multi-Agent Swarm Studio<br />
-        <span class="muted">Created by Phạm Văn Thịnh (<a href="https://github.com/anhthinhvup">@anhthinhvup</a>) · Hanoi, Vietnam</span>
+    <div class="site-wrap">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="brand" href="#top">
+            <span class="brand-hex" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20 7.25v9.5L12 21.4 4 16.75v-9.5L12 2.6Z"/><path d="M12 2.6v7.1M13.8 13.1 20 16.75M10.2 13.1 4 16.75"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="brand-name">GIN</span>
+          </a>
+          <p>Autonomous PC Coding Agent &amp; Multi-Agent Swarm Studio. Crafted in Quiet Luxury Graphite and Warm Editorial Paper.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#playground">Interactive Demo</a></li>
+              <li><a href="https://github.com/anhthinhvup/gin/blob/main/docs/swarm-studio.md" target="_blank" rel="noreferrer">Swarm Studio Guide</a></li>
+              <li><a href="https://github.com/anhthinhvup/gin/blob/main/ROADMAP.md" target="_blank" rel="noreferrer">Roadmap</a></li>
+              <li><a href="https://github.com/anhthinhvup/gin/blob/main/CHANGELOG.md" target="_blank" rel="noreferrer">Changelog</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="https://github.com/anhthinhvup/gin/blob/main/docs/README.vi.md" target="_blank" rel="noreferrer">Tiếng Việt Overview</a></li>
+              <li><a href="https://github.com/anhthinhvup/gin/blob/main/docs/providers-and-models.md" target="_blank" rel="noreferrer">Providers &amp; KV-Cache</a></li>
+              <li><a href="https://github.com/anhthinhvup/gin/blob/main/docs/faq.md" target="_blank" rel="noreferrer">FAQ</a></li>
+              <li><a href="https://github.com/anhthinhvup/gin/issues" target="_blank" rel="noreferrer">Feedback &amp; Issues</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/anhthinhvup/gin">Repository</a>
-        <a href="https://github.com/anhthinhvup/gin/blob/main/ROADMAP.md">Roadmap</a>
-        <a href="https://github.com/anhthinhvup/gin/blob/main/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/anhthinhvup/gin/issues">Issues</a>
+      <div class="footer-monument" aria-hidden="true">
+        <span class="monument-word">GIN</span>
+        <svg class="monument-hex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20 7.25v9.5L12 21.4 4 16.75v-9.5L12 2.6Z"/><path d="M12 2.6v7.1M13.8 13.1 20 16.75M10.2 13.1 4 16.75"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="footer-bottom">
+        <span>Crafted by <strong>Phạm Văn Thịnh</strong> (<a href="https://github.com/anhthinhvup" target="_blank" rel="noreferrer">@anhthinhvup</a>) · Hanoi, Vietnam</span>
+        <span>© 2026 GIN · <a href="https://github.com/anhthinhvup/gin/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Security</a> · <a href="https://github.com/anhthinhvup/gin/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a></span>
       </div>
     </div>
   </footer>
 
   <script type="module" src="js/demo-app.js"></script>
+  <script type="module" src="js/hex-canvas.js"></script>
+  <script type="module" src="js/page-fx.js"></script>
 </body>
 </html>

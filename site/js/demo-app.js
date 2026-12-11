@@ -212,9 +212,20 @@ document.querySelectorAll('[data-set-accent]').forEach((btn) => {
 });
 
 themeBtn.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-mode', next);
-  themeBtn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+  const next = frame.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+  frame.setAttribute('data-mode', next);
+  themeBtn.textContent = next === 'dark' ? 'Studio Light' : 'Studio Dark';
+});
+
+window.addEventListener('gin:demo-jump', (e) => {
+  const detail = e.detail || {};
+  if (detail.tab) {
+    state.tab = detail.tab;
+    if (state.tab === 'stream') state.unreadCount = 0;
+  }
+  if (detail.relayMode) state.relayMode = detail.relayMode;
+  if (detail.toast) showToast(detail.toast);
+  render();
 });
 
 layoutBtn.addEventListener('click', () => {
