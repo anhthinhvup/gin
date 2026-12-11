@@ -29,7 +29,7 @@ function stateColor(st, isCoord) {
 }
 
 export function renderCrewView(state) {
-  const workers = state.agents.filter((a) => a.role !== 'coordinator');
+  const workers = state.agents.filter((a) => a.role !== 'architect');
   const doneN = workers.filter((a) => a.state === 'done').length;
   const liveN = workers.filter((a) => a.state === 'working').length;
   const pausedN = workers.filter((a) => a.state === 'paused').length;
@@ -60,12 +60,12 @@ export function renderCrewView(state) {
   const laneSpecs = [
     { key: 'active', title: 'In Flight', color: 'var(--working)', list: state.agents.filter((a) => a.state === 'working' && matchFilter(a)) },
     { key: 'paused', title: 'Paused', color: 'var(--paused)', list: state.agents.filter((a) => a.state === 'paused' && matchFilter(a)) },
-    { key: 'done', title: 'Delivered', color: 'var(--done)', list: state.agents.filter((a) => a.state === 'done' && a.role !== 'coordinator' && matchFilter(a)) },
-    { key: 'standby', title: 'Command & Standby', color: 'var(--waiting)', list: state.agents.filter((a) => (a.role === 'coordinator' || a.state === 'waiting') && matchFilter(a)) }
+    { key: 'done', title: 'Delivered', color: 'var(--done)', list: state.agents.filter((a) => a.state === 'done' && a.role !== 'architect' && matchFilter(a)) },
+    { key: 'standby', title: 'Command & Standby', color: 'var(--waiting)', list: state.agents.filter((a) => (a.role === 'architect' || a.state === 'waiting') && matchFilter(a)) }
   ].filter((l) => l.list.length > 0);
 
   const renderCard = (a) => {
-    const isCoord = a.role === 'coordinator';
+    const isCoord = a.role === 'architect';
     const col = stateColor(a.state, isCoord);
     const canLand = !isCoord && a.workspace === 'share' && !a.landed && a.diff.files > 0;
     const elevateLand = canLand && a.state === 'done';
@@ -180,7 +180,7 @@ export function renderStreamView(state) {
 }
 
 export function renderBriefView(state) {
-  const workers = state.agents.filter((a) => a.role !== 'coordinator');
+  const workers = state.agents.filter((a) => a.role !== 'architect');
   const doneN = workers.filter((a) => a.state === 'done').length;
   return `
     <div class="gin-scroll">
@@ -197,11 +197,11 @@ export function renderBriefView(state) {
         <div class="gin-card">
           <div class="gin-ctop">
             <div class="gin-cid">
-              <span class="gin-mark" style="color:${stateColor(a.state, a.role === 'coordinator')}">${stateMarkSvg(a.state, a.role === 'coordinator')}</span>
+              <span class="gin-mark" style="color:${stateColor(a.state, a.role === 'architect')}">${stateMarkSvg(a.state, a.role === 'architect')}</span>
               <strong>@${esc(a.name)}</strong>
               <span class="gin-mod">${esc(a.model)}</span>
             </div>
-            <span class="gin-state" style="color:${stateColor(a.state, a.role === 'coordinator')}">${a.state.toUpperCase()}</span>
+            <span class="gin-state" style="color:${stateColor(a.state, a.role === 'architect')}">${a.state.toUpperCase()}</span>
           </div>
           <div class="gin-cbody"><p class="gin-prev">${esc(a.preview)}</p></div>
         </div>
@@ -212,33 +212,38 @@ export function renderBriefView(state) {
 
 export function renderRelayView(state) {
   const pos = state.relayMode === 'hex'
-    ? { coordinator: [250, 145], verifier: [145, 78], engine: [355, 78], researcher: [145, 212], ui: [355, 212] }
-    : { coordinator: [250, 48], researcher: [110, 145], engine: [250, 145], ui: [390, 145], verifier: [250, 240] };
-  const hexPts = (cx, cy, r = 36) => Array.from({ length: 6 }, (_, i) => {
-    const ang = (Math.PI / 180) * (60 * i - 30);
-    return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
-  }).join(' ');
-  const edges = [['coordinator', 'engine'], ['coordinator', 'ui'], ['coordinator', 'verifier'], ['engine', 'verifier'], ['researcher', 'coordinator']];
+    ? { architect: [250, 52], engine: [82, 168], ui: [194, 168], verifier: [306, 168], researcher: [418, 168] }
+    : { architect: [250, 48], researcher: [110, 145], engine: [250, 145], ui: [390, 145], verifier: [250, 240] };
+  const edges = [['architect', 'engine'], ['architect', 'ui'], ['architect', 'verifier'], ['architect', 'researcher'], ['engine', 'verifier']];
+  const busPath = (a, b) => {
+    const [x1, y1] = pos[a]; const [x2, y2] = pos[b];
+    if (a === 'architect') return `M ${x1} ${y1 + 22} V 104 H ${x2} V ${y2 - 22}`;
+    return `M ${x1} ${y1 + 22} V 236 H ${x2} V ${y2 + 22}`;
+  };
   return `
     <div class="gin-scroll">
       <div class="gin-relay-box">
         <div class="gin-ctop">
           <div class="gin-filters">
-            <button type="button" class="gin-fpill${state.relayMode === 'hex' ? ' is-active' : ''}" data-act="relay-mode" data-mode="hex">Hex Mesh</button>
+            <button type="button" class="gin-fpill${state.relayMode === 'hex' ? ' is-active' : ''}" data-act="relay-mode" data-mode="hex">Circuit Bus</button>
             <button type="button" class="gin-fpill${state.relayMode === 'flow' ? ' is-active' : ''}" data-act="relay-mode" data-mode="flow">Signal Flow</button>
           </div>
           <span class="gin-seq">${state.agents.length} nodes · ${edges.length} links · ${state.messages.length} signals</span>
         </div>
-        <svg class="gin-relay-svg" viewBox="0 0 500 290">
-          ${edges.map(([a, b]) => {
-            const [x1, y1] = pos[a]; const [x2, y2] = pos[b];
-            return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.6"/>`;
-          }).join('')}
+        <svg class="gin-relay-svg" viewBox="0 0 500 280">
+          ${edges.map(([a, b]) =>
+            state.relayMode === 'hex'
+              ? `<path d="${busPath(a, b)}" fill="none" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="1.6" stroke-linejoin="round"/>`
+              : `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.6"/>`
+          ).join('')}
           ${state.agents.map((a) => {
             const [cx, cy] = pos[a.name] || [250, 145];
-            const col = stateColor(a.state, a.role === 'coordinator');
+            const isLead = a.role === 'architect';
+            const col = stateColor(a.state, isLead);
+            const w = isLead ? 156 : 96;
+            const h = 44;
             return state.relayMode === 'hex'
-              ? `<g style="cursor:pointer" data-act="inspect" data-agent="${esc(a.name)}"><polygon points="${hexPts(cx, cy)}" fill="var(--bg-surface)" stroke="${col}" stroke-width="1.6"/><text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="600">${esc(a.name)}</text><text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${col}" font-size="9" font-family="var(--font-mono)">${a.state.toUpperCase()}</text></g>`
+              ? `<g style="cursor:pointer" data-act="inspect" data-agent="${esc(a.name)}"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="8" fill="var(--bg-surface)" stroke="${col}" stroke-width="1.5"/><rect x="${cx - w / 2 + 1}" y="${cy - h / 2 + 7}" width="3" height="${h - 14}" rx="1.5" fill="${col}"/><text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="600">${esc(a.name)}</text><text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${col}" font-size="9" font-family="var(--font-mono)">${isLead ? 'LEAD' : a.state.toUpperCase()}</text></g>`
               : `<g style="cursor:pointer" data-act="inspect" data-agent="${esc(a.name)}"><rect x="${cx - 52}" y="${cy - 18}" width="104" height="36" rx="8" fill="var(--bg-surface)" stroke="${col}" stroke-width="1.4"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="600">@${esc(a.name)}</text></g>`;
           }).join('')}
         </svg>
