@@ -109,8 +109,8 @@ Modern coding agents are great at single-threaded edits — until a real feature
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/gin-swarm-relay-dark.png" alt="GIN Relay Topology — Hex Mesh & Signal Flow" width="100%" />
-      <br /><sub><strong>Relay Topology:</strong> Live Hex Mesh & Signal Flow with replay scrubber and node controls.</sub>
+      <img src="assets/gin-swarm-relay-dark.png" alt="GIN Relay Topology — Circuit Bus & Signal Flow" width="100%" />
+      <br /><sub><strong>Relay Topology:</strong> Live Circuit Bus & Signal Flow with replay scrubber and node controls.</sub>
     </td>
     <td width="50%" align="center">
       <img src="assets/gin-swarm-light-paper.png" alt="GIN Swarm Studio — Light Paper Minimal Theme" width="100%" />
@@ -142,7 +142,7 @@ Want to click around **GIN Swarm Studio** right now without installing anything?
 👉 **[Launch the Interactive Web Demo on GitHub Pages ↗](https://anhthinhvup.github.io/gin/)**
 
 Inside the live browser playground you can:
-- Switch across **`Crew`**, **`Stream`**, **`Brief`**, **`Relay`** (Hex Mesh & Signal Flow), and **`Ledger`**
+- Switch across **`Crew`**, **`Stream`**, **`Brief`**, **`Relay`** (Circuit Bus & Signal Flow), and **`Ledger`**
 - Click **`Inspect`** to open an Agent Dossier, **`Steer`** to send a live mid-turn instruction, **`Pause`/`Resume`**, or **`Land`** completed workspace diffs
 - Toggle **Dark Graphite ↔ Light Paper** and switch all **6 accent themes** live
 

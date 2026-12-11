@@ -9,12 +9,12 @@
 | **Crew** | Primary mission roster grouped into live stage lanes (**Attention Required**, **In Flight**, **Delivered**, **Command & Standby**) with a compact top Mission Progress Cockpit. |
 | **Stream** | Chronological dispatch timeline with a continuous vertical spine, `@member` & `#channel` filters, search, unread markers, and one-click reply. |
 | **Brief** | Structured mission goal, completion rail, and per-agent delivery status summary. |
-| **Relay** | Interactive **Hex Mesh** and **Signal Flow** topology graphs with a timeline replay scrubber (`1x` / `2x` / `4x`), live stats strip, and inline node controls. |
+| **Relay** | Interactive **Circuit Bus** and **Signal Flow** topology graphs with a timeline replay scrubber (`1x` / `2x` / `4x`), live stats strip, and inline node controls. |
 | **Ledger** | Read-only inspector for structured swarm state (`members.json`, `board.jsonl`, `view.json`, `plan.json`) with one-click copy. |
 
 ## 2. Mission Progress Cockpit
 
-At the top of **Crew**, the cockpit aggregates real-time state across your worker roster (excluding the coordinator from the completion denominator):
+At the top of **Crew**, the cockpit aggregates real-time state across your worker roster (excluding `@architect` from the completion denominator):
 - **Segmented Radial Gauge & Horizon Bar:** Proportional slices for `Done`, `Working`, `Alert`, and `Paused`.
 - **Single-Line Telemetry:** Total diff (`+add/-del` + changed file count), total tokens, cumulative spend (or `Free` for zero-cost/local tiers), and KV-cache hit percentage.
 - **One-Click Stage Filters:** Filter crowded missions down to `All`, `Active`, `Done`, or `Alert`.

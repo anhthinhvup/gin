@@ -89,8 +89,8 @@ export function createInitialMissionState() {
         sampleDiff: '@@ -1,2 +1,5 @@ RESEARCH.md\n+# Gomoku 24x24 Evaluation & TSS Weights\n+- Open-Four: +100,000 (forcing win)\n+- Double-Three fork: +18,500'
       },
       {
-        name: 'coordinator',
-        role: 'coordinator',
+        name: 'architect',
+        role: 'architect',
         model: 'muse-ember-1.1',
         workspace: 'inherit',
         state: 'waiting',
@@ -103,15 +103,15 @@ export function createInitialMissionState() {
         seq: 20,
         time: '14:38',
         color: '#eab308',
-        brief: 'Orchestrate parallel workers, synchronize handoffs, and verify before landing.'
+        brief: 'Architect parallel workers, synchronize handoffs, and verify before landing.'
       }
     ],
     messages: [
-      { seq: 12, from: 'researcher', to: ['coordinator'], time: '14:31', done: true, text: 'RESEARCH.md complete (270 lines) covering pattern evaluation and VCF threat-space pruning.' },
-      { seq: 17, from: 'engine', to: ['verifier', 'coordinator'], time: '14:35', done: true, text: 'Alpha-beta + Zobrist cache finished in src/ai-search.mjs (307 LOC). Ready for Elo benchmark.' },
-      { seq: 18, from: 'ui', to: ['coordinator'], time: '14:36', done: false, text: 'HiDPI 24x24 canvas grid and undo stack wired; finalizing last-move indicator.' },
+      { seq: 12, from: 'researcher', to: ['architect'], time: '14:31', done: true, text: 'RESEARCH.md complete (270 lines) covering pattern evaluation and VCF threat-space pruning.' },
+      { seq: 17, from: 'engine', to: ['verifier', 'architect'], time: '14:35', done: true, text: 'Alpha-beta + Zobrist cache finished in src/ai-search.mjs (307 LOC). Ready for Elo benchmark.' },
+      { seq: 18, from: 'ui', to: ['architect'], time: '14:36', done: false, text: 'HiDPI 24x24 canvas grid and undo stack wired; finalizing last-move indicator.' },
       { seq: 19, from: 'verifier', to: ['engine'], time: '14:37', done: false, text: 'Running 40-game 1500ms tournament series: new engine currently leads +185 Elo with 0 illegal moves.' },
-      { seq: 20, from: 'coordinator', to: ['verifier', 'ui'], time: '14:38', done: false, text: 'Looking strong — post final Elo table once series wraps so user can Land @engine and @ui.' }
+      { seq: 20, from: 'architect', to: ['verifier', 'ui'], time: '14:38', done: false, text: 'Looking strong — post final Elo table once series wraps so user can Land @engine and @ui.' }
     ]
   };
 }

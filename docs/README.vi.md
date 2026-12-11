@@ -19,6 +19,7 @@
 **GIN** là ứng dụng AI Coding Agent tự hành chạy trực tiếp trên máy tính cá nhân, kết hợp không gian làm việc lập trình tập trung với **GIN Swarm Studio** — bảng điều phối đa tác nhân (multi-agent) theo ngôn ngữ thiết kế **Quiet Luxury Graphite**.
 
 Thay vì để một agent duy nhất chạy tuần tự từng bước chậm chạp, GIN cho phép bạn giao một nhiệm vụ phức tạp cho cả đội ngũ chuyên trách chạy song song:
+- **`@architect`** (trưởng kiến trúc) điều phối kế hoạch, hợp đồng giao diện và hợp nhất kết quả
 - **`@researcher`** khảo sát kiến trúc & tài liệu kỹ thuật
 - **`@engine`** phát triển thuật toán / logic lõi trong sandbox tách biệt (`share` / `branch`)
 - **`@ui`** xây dựng giao diện song song không xung đột file
@@ -27,7 +28,7 @@ Thay vì để một agent duy nhất chạy tuần tự từng bước chậm c
 ## Điểm nổi bật
 
 1. **GIN Swarm Studio — Dễ nhìn, Dễ quản trị, Xem tiến độ tức thì:**
-   - **5 góc nhìn đồng nhất:** `Crew` (làn trạng thái), `Stream` (dòng tín hiệu theo trục thời gian), `Brief` (tổng hợp mục tiêu), `Relay` (đồ thị Hex Mesh & Signal Flow), và `Ledger` (nhật ký JSON chuẩn).
+   - **5 góc nhìn đồng nhất:** `Crew` (làn trạng thái), `Stream` (dòng tín hiệu theo trục thời gian), `Brief` (tổng hợp mục tiêu), `Relay` (đồ thị Circuit Bus & Signal Flow), và `Ledger` (nhật ký JSON chuẩn).
    - **Điều phối trực tiếp:** `Inspect` mở hồ sơ agent, `Steer` bẻ lái giữa lượt chạy mà không mất ngữ cảnh, `Pause / Resume`, `Diff`, `Land` và giới hạn ngân sách `/cap`.
 2. **Đa Provider — Cắm nóng Model & Tối ưu KV-Cache:**
    - Hỗ trợ **OpenRouter**, **OpenAI-Compatible & `/v1/responses`**, **Anthropic Messages**, **Google Gemini**, **DeepSeek**, **Ollama / LM Studio** chạy nội bộ, và cầu nối **Remote Agent Bridge** (SSE / WebSocket / ACP).

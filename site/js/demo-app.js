@@ -49,7 +49,7 @@ function appendMessage(from, to, text, done = false) {
 }
 
 function render() {
-  const workers = state.agents.filter((a) => a.role !== 'coordinator');
+  const workers = state.agents.filter((a) => a.role !== 'architect');
   const liveN = workers.filter((a) => a.state === 'working').length;
   const doneN = workers.filter((a) => a.state === 'done').length;
   const phaseCls = state.pausedAll ? 'is-paused' : liveN > 0 ? '' : doneN === workers.length ? 'is-done' : '';
@@ -150,7 +150,7 @@ mount.addEventListener('click', (e) => {
   } else if (act === 'pause-all') {
     state.pausedAll = !state.pausedAll;
     for (const a of state.agents) {
-      if (a.role === 'coordinator' || a.state === 'done') continue;
+      if (a.role === 'architect' || a.state === 'done') continue;
       a.state = state.pausedAll ? 'paused' : 'working';
     }
     showToast(state.pausedAll ? 'All active workers paused' : 'Workers resumed');
@@ -159,7 +159,7 @@ mount.addEventListener('click', (e) => {
     if (a) {
       a.landed = true;
       a.state = 'done';
-      appendMessage('coordinator', [a.name], `Verified & landed ${a.diff.files} files from @${a.name} (+${a.diff.add}/-${a.diff.del}).`, true);
+      appendMessage('architect', [a.name], `Verified & landed ${a.diff.files} files from @${a.name} (+${a.diff.add}/-${a.diff.del}).`, true);
       showToast(`Verified & Landed @${a.name} (${a.diff.files} files)`);
     }
   } else if (act === 'kill') {
@@ -185,33 +185,33 @@ function executeCommand(raw) {
   if (!txt) return;
   if (/^\/pause\b/i.test(txt)) {
     state.pausedAll = true;
-    for (const a of state.agents) if (a.role !== 'coordinator' && a.state === 'working') a.state = 'paused';
-    appendMessage('coordinator', ['all'], '/pause — paused active workers in flight.');
+    for (const a of state.agents) if (a.role !== 'architect' && a.state === 'working') a.state = 'paused';
+    appendMessage('architect', ['all'], '/pause — paused active workers in flight.');
     showToast('Executed /pause');
   } else if (/^\/resume\b/i.test(txt)) {
     state.pausedAll = false;
-    for (const a of state.agents) if (a.role !== 'coordinator' && a.state === 'paused') a.state = 'working';
-    appendMessage('coordinator', ['all'], '/resume — resumed worker execution.');
+    for (const a of state.agents) if (a.role !== 'architect' && a.state === 'paused') a.state = 'working';
+    appendMessage('architect', ['all'], '/resume — resumed worker execution.');
     showToast('Executed /resume');
   } else if (/^\/cap\s+(\d+(?:\.\d+)?)/i.test(txt)) {
     state.budgetCapUsd = Number(txt.match(/(\d+(?:\.\d+)?)/)[1]);
-    appendMessage('coordinator', ['all'], `/cap ${state.budgetCapUsd} — spend guardrail active.`);
+    appendMessage('architect', ['all'], `/cap ${state.budgetCapUsd} — spend guardrail active.`);
     showToast(`Spend cap updated to $${state.budgetCapUsd}`);
   } else if (/^\/land\b/i.test(txt)) {
     let n = 0;
     for (const a of state.agents) {
-      if (a.role !== 'coordinator' && a.workspace === 'share' && !a.landed && a.diff.files > 0) {
+      if (a.role !== 'architect' && a.workspace === 'share' && !a.landed && a.diff.files > 0) {
         a.landed = true; a.state = 'done'; n += 1;
       }
     }
-    appendMessage('coordinator', ['all'], `/land — verified & landed ${n} ready workspace(s).`, true);
+    appendMessage('architect', ['all'], `/land — verified & landed ${n} ready workspace(s).`, true);
     showToast(n ? `Landed ${n} workspace(s)` : 'No unlanded workspaces');
   } else if (/^\/reset\b/i.test(txt)) {
     state = createInitialMissionState();
     showToast('Mission state reset');
   } else {
     const m = txt.match(/@([a-z0-9_-]+)/i);
-    appendMessage('coordinator', [m ? m[1] : 'all'], txt);
+    appendMessage('architect', [m ? m[1] : 'all'], txt);
     showToast('Dispatched to Swarm Stream');
   }
   render();
@@ -271,7 +271,7 @@ mount.addEventListener('submit', (e) => {
     const target = steerForm.getAttribute('data-steer-form');
     const txt = steerForm.querySelector('input')?.value.trim();
     if (txt && target) {
-      appendMessage('coordinator', [target], `Steer: ${txt}`);
+      appendMessage('architect', [target], `Steer: ${txt}`);
       const a = state.agents.find((x) => x.name === target);
       if (a) { a.preview = `Steered — ${txt}`; a.state = 'working'; }
       state.steerAgent = null;
